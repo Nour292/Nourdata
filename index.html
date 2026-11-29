@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- NourData v2.87 Dashboard Build - 29-Nov-2026 -->
+<!-- NourData v2.88 Dashboard Build - 29-Nov-2026 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1316,7 +1316,7 @@ body.dark-mode .hstat-lbl { color: #8a9aaa; }
   <aside id="sidebar">
     <div id="sb-header">
       <img src="https://nour292.github.io/Nourdata/nour_energy_logo.png" alt="Logo" id="sb-logo">
-      <div id="sb-title" onclick="sidebarNav('home')" style="cursor:pointer;" title="Go to Home">Nour Energy<small>HR System</small><small style="font-size:10px;opacity:0.55;">v2.87</small></div>
+      <div id="sb-title" onclick="sidebarNav('home')" style="cursor:pointer;" title="Go to Home">Nour Energy<small>HR System</small><small style="font-size:10px;opacity:0.55;">v2.88</small></div>
       <button id="sb-toggle" onclick="toggleSidebar()" title="Toggle Sidebar">&#9776;</button>
     </div>
 
@@ -2390,13 +2390,14 @@ function renderCard(cells, accessLevel) {
     html += row2('Contract', get(COL.contract), 'Total Service (Y,M,D)', service);
     html += row2('Annual Leave', get(COL.annualLeave), 'Tickets', get(COL.tickets));
     html += row2('Medical', get(COL.medical), 'Status', get(COL.status));
-    html += row1('Email', get(COL.email));
+    html += row2('Housing Status', get(COL.housing), 'Email', get(COL.email));
     html += row1('IBAN', get(COL.iban));
   } else {
     html += row2('Joining Date', fmtDate(get(COL.joiningDate)), 'Service', service);
     html += row2('Contract', get(COL.contract), 'Annual Leave', get(COL.annualLeave));
     html += row2('Tickets', get(COL.tickets), 'Medical', get(COL.medical));
-    html += row2('Status', get(COL.status), 'Email', get(COL.email));
+    html += row2('Status', get(COL.status), 'Housing Status', get(COL.housing));
+    html += row1('Email', get(COL.email));
     html += row1('IBAN', get(COL.iban));
   }
 
@@ -2408,8 +2409,7 @@ function renderCard(cells, accessLevel) {
     html += `<table class="dtbl"><colgroup><col class="lbl"><col class="val"><col class="lbl"><col class="val"></colgroup><tbody>`;
     html += row2('Basic', get(COL.basic), 'Food', get(COL.food));
     html += row2('Other', get(COL.other), 'Housing 25%', get(COL.housing25));
-    html += row2('Housing', get(COL.housing), 'Transport 10%', get(COL.trPct));
-    html += row2('Other Transport', get(COL.otherTrasp), '', '');
+    html += row2('Transport 10%', get(COL.trPct), 'Other Transport', get(COL.otherTrasp));
     html += `<tr class="salary-total-row">
       <td class="lbl-cell" style="color:#fff;background:#1e8449;">Total Salary</td>
       <td colspan="3" style="font-weight:700;font-size:15px;">${v(get(COL.total))} SAR</td>
