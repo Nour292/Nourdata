@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<!-- NourData EEV Module v3.27 - 25-Nov-2026 -->
+<!-- NourData EEV Module v3.28 - 30-Nov-2026 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -290,7 +290,7 @@ if (sessionStorage.getItem('ne_sb_collapsed') === '1') {
 <aside id="sidebar">
   <div id="sb-header">
     <img id="sb-logo" src="nour_energy_logo.png" alt="Nour Energy" onerror="this.style.display='none'">
-    <div id="sb-title">Nour Energy<small>Expense Voucher &nbsp;·&nbsp; v3.27</small></div>
+    <div id="sb-title">Nour Energy<small>Expense Voucher &nbsp;·&nbsp; v3.28</small></div>
     <button id="sb-toggle" onclick="toggleSidebar()" title="Toggle sidebar">&#9776;</button>
   </div>
   <nav id="sb-nav">
@@ -503,6 +503,17 @@ if (sessionStorage.getItem('ne_sb_collapsed') === '1') {
           <div class="filter-field" style="max-width:140px">
             <label>Date To</label>
             <input type="date" id="st-to">
+          </div>
+          <div class="filter-field" style="max-width:130px">
+            <label>Quick Period</label>
+            <select id="st-period" onchange="applyStPeriod()" style="padding:6px 8px;font-size:12px;border:1px solid #c8d8e8;border-radius:5px;width:100%;font-family:'Calibri',sans-serif;">
+              <option value="">— Select —</option>
+              <option value="3">3 Months</option>
+              <option value="4">4 Months</option>
+              <option value="6">6 Months</option>
+              <option value="12">12 Months</option>
+              <option value="0">All Time</option>
+            </select>
           </div>
           <div class="filter-btns">
             <button class="btn-apply" onclick="renderStatement()">Load Statement</button>
@@ -1171,10 +1182,26 @@ async function renderStatement() {
   document.getElementById('st-to').value = '';
 }
 
+function applyStPeriod() {
+  const val = document.getElementById('st-period').value;
+  if (val === '') return;
+  const today = new Date();
+  const toStr = today.toISOString().slice(0,10);
+  if (val === '0') {
+    document.getElementById('st-from').value = '';
+    document.getElementById('st-to').value = '';
+  } else {
+    const from = new Date(today.getFullYear(), today.getMonth() - parseInt(val), today.getDate());
+    document.getElementById('st-from').value = from.toISOString().slice(0,10);
+    document.getElementById('st-to').value = toStr;
+  }
+}
+
 function resetStatementFilters() {
   document.getElementById('st-emp').value = '';
   document.getElementById('st-from').value = '';
   document.getElementById('st-to').value = '';
+  document.getElementById('st-period').value = '';
   document.getElementById('st-tbody').innerHTML = '<tr><td colspan="6" class="no-data">Select an employee to view statement</td></tr>';
   document.getElementById('st-tfoot').innerHTML = '';
   document.getElementById('st-count').textContent = 'Select an employee above';
