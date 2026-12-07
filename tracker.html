@@ -295,7 +295,7 @@ body.dark-mode .max-emp-name{color:#e0e0e0!important;}
 <aside id="sidebar">
   <div id="sb-header">
     <img src="https://nour292.github.io/Nourdata/nour_energy_logo.png" alt="Logo" id="sb-logo">
-    <div id="sb-title">Nour Energy<small>HR System &nbsp;·&nbsp; v3.4</small></div>
+    <div id="sb-title">Nour Energy<small>HR System &nbsp;·&nbsp; v3.5</small></div>
     <button id="sb-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
   </div>
   <nav id="sb-nav">
@@ -877,7 +877,7 @@ function renderAllJobsTable() {
     filtered.sort((a,b) => pd(b.lastDay) - pd(a.lastDay));
   } else {
     // Auto-sort by type
-    if (typeF === 'Vacation') filtered.sort((a,b) => pd(b.leaveDate) - pd(a.leaveDate));
+    if (typeF === 'Vacation') filtered.sort((a,b) => pd(a.leaveDate) - pd(b.leaveDate));
     else if (['Resignation','Termination','Resign & Rejoin'].includes(typeF)) filtered.sort((a,b) => pd(b.lastDay) - pd(a.lastDay));
     else filtered.sort((a,b) => pd(b.createdAt) - pd(a.createdAt));
   }
