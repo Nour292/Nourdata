@@ -295,7 +295,7 @@ body.dark-mode .max-emp-name{color:#e0e0e0!important;}
 <aside id="sidebar">
   <div id="sb-header">
     <img src="https://nour292.github.io/Nourdata/nour_energy_logo.png" alt="Logo" id="sb-logo">
-    <div id="sb-title">Nour Energy<small>HR System &nbsp;·&nbsp; v3.7</small></div>
+    <div id="sb-title">Nour Energy<small>HR System &nbsp;·&nbsp; v3.8</small></div>
     <button id="sb-toggle" onclick="toggleSidebar()" aria-label="Toggle sidebar">&#9776;</button>
   </div>
   <nav id="sb-nav">
@@ -1231,6 +1231,7 @@ function getSortDate(j) {
 }
 
 function sortJobsForDisplay(arr) {
+  const _now = Date.now();
   return arr.slice().sort((a, b) => {
     const aIsDate = SORT_DATE_TYPES.includes(a.type);
     const bIsDate = SORT_DATE_TYPES.includes(b.type);
@@ -1245,7 +1246,13 @@ function sortJobsForDisplay(arr) {
     if (!da) return 1;
     if (!db) return -1;
 
-    // Latest date first (descending) regardless of past/future
+    // Vacation: nearest upcoming first, then past dates at bottom
+    if (a.type === 'Vacation' && b.type === 'Vacation') {
+      const af = da >= _now, bf = db >= _now;
+      if (af !== bf) return af ? -1 : 1;
+      return af ? da - db : db - da;
+    }
+    // Other types: latest date first (descending)
     return db - da;
   });
 }
