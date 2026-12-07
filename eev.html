@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<!-- NourData EEV Module v3.29 - 07-Dec-2026 -->
+<!-- NourData EEV Module v3.30 - 07-Dec-2026 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -290,7 +290,7 @@ if (sessionStorage.getItem('ne_sb_collapsed') === '1') {
 <aside id="sidebar">
   <div id="sb-header">
     <img id="sb-logo" src="nour_energy_logo.png" alt="Nour Energy" onerror="this.style.display='none'">
-    <div id="sb-title">Nour Energy<small>Expense Voucher &nbsp;·&nbsp; v3.29</small></div>
+    <div id="sb-title">Nour Energy<small>Expense Voucher &nbsp;·&nbsp; v3.30</small></div>
     <button id="sb-toggle" onclick="toggleSidebar()" title="Toggle sidebar">&#9776;</button>
   </div>
   <nav id="sb-nav">
@@ -1135,7 +1135,13 @@ async function renderStatement() {
 
   rows.sort((a, b) => (parseEEVDate(a[0]) || new Date(0)) - (parseEEVDate(b[0]) || new Date(0)));
 
-  let totWF = 0, totEEV = 0, runBal = 0;
+  // Start from the first (oldest) row's sheet balance, then continue from there
+  const _firstBal = parseFloat(String(rows[0]?.[6]||'').replace(/,/g,'')) || 0;
+  const _firstWF  = parseFloat(String(rows[0]?.[5]||'').replace(/,/g,'')) || 0;
+  const _firstEEV = parseFloat(String(rows[0]?.[4]||'').replace(/,/g,'')) || 0;
+  let runBal = _firstBal - _firstWF + _firstEEV;
+
+  let totWF = 0, totEEV = 0;
   tbody.innerHTML = rows.map(row => {
     const wf  = parseFloat(row[5]||0) || 0;
     const eev = parseFloat(row[4]||0) || 0;
