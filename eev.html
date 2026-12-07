@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<!-- NourData EEV Module v3.28 - 30-Nov-2026 -->
+<!-- NourData EEV Module v3.29 - 07-Dec-2026 -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -290,7 +290,7 @@ if (sessionStorage.getItem('ne_sb_collapsed') === '1') {
 <aside id="sidebar">
   <div id="sb-header">
     <img id="sb-logo" src="nour_energy_logo.png" alt="Nour Energy" onerror="this.style.display='none'">
-    <div id="sb-title">Nour Energy<small>Expense Voucher &nbsp;·&nbsp; v3.28</small></div>
+    <div id="sb-title">Nour Energy<small>Expense Voucher &nbsp;·&nbsp; v3.29</small></div>
     <button id="sb-toggle" onclick="toggleSidebar()" title="Toggle sidebar">&#9776;</button>
   </div>
   <nav id="sb-nav">
@@ -1133,12 +1133,13 @@ async function renderStatement() {
     return;
   }
 
-  let totWF = 0, totEEV = 0;
+  rows.sort((a, b) => (parseEEVDate(a[0]) || new Date(0)) - (parseEEVDate(b[0]) || new Date(0)));
+
+  let totWF = 0, totEEV = 0, runBal = 0;
   tbody.innerHTML = rows.map(row => {
     const wf  = parseFloat(row[5]||0) || 0;
     const eev = parseFloat(row[4]||0) || 0;
-    const bal = parseFloat(row[6]||0) || 0;
-    totWF += wf; totEEV += eev;
+    totWF += wf; totEEV += eev; runBal += wf - eev;
     const typeVal = String(row[2]||'').trim();
     const typeCls = typeVal === 'Work Fund' ? 'wf' : (typeVal === 'Expenses Voucher' ? 'ev' : '');
     return `<tr>
@@ -1147,7 +1148,7 @@ async function renderStatement() {
       <td>${row[3]||''}</td>
       <td class="num wf">${wf ? fmt(wf) : '—'}</td>
       <td class="num ev">${eev ? fmt(eev) : '—'}</td>
-      <td class="num bal">${fmt(bal)}</td>
+      <td class="num bal">${fmt(runBal)}</td>
     </tr>`;
   }).join('');
 
